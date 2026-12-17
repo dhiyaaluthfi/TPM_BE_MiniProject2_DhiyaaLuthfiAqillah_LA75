@@ -1,0 +1,231 @@
+{
+  "info": {
+    "name": "Jurnal Seduh REST API - Mini Project 2",
+    "description": "Koleksi pengujian endpoint CRUD (positif & negatif) untuk aplikasi Jurnal Seduh (Express.js + Prisma ORM + MySQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "[200] GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Methods (Parent - 1:N)",
+      "item": [
+        {
+          "name": "[200] GET All Methods",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/methods?includeBrews=true"
+          }
+        },
+        {
+          "name": "[200] GET Method By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/methods/1"
+          }
+        },
+        {
+          "name": "[404] GET Method Not Found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/methods/9999"
+          }
+        },
+        {
+          "name": "[400] GET Method Invalid ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/methods/abc"
+          }
+        },
+        {
+          "name": "[201] POST Create Method (Valid)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Syphon\",\n  \"description\": \"Seduhan vakum dengan pemanas halogen untuk aroma maksimal.\",\n  \"recommendedTemp\": 93\n}"
+            },
+            "url": "{{baseUrl}}/methods"
+          }
+        },
+        {
+          "name": "[400] POST Create Method (Invalid / Kosong)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"recommendedTemp\": 150\n}"
+            },
+            "url": "{{baseUrl}}/methods"
+          }
+        },
+        {
+          "name": "[200] PATCH Update Method",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recommendedTemp\": 94\n}"
+            },
+            "url": "{{baseUrl}}/methods/9"
+          }
+        },
+        {
+          "name": "[204] DELETE Method (Tanpa Relasi Brew)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/methods/9"
+          }
+        },
+        {
+          "name": "[400] DELETE Method (Masih Dipakai Brew - FK Restrict)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/methods/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brews (Child - 1:N)",
+      "item": [
+        {
+          "name": "[200] GET All Brews (Include Method)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/brews?sort=terbaru"
+          }
+        },
+        {
+          "name": "[200] GET Brews Search & Filter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/brews?search=Gayo&sort=rating"
+          }
+        },
+        {
+          "name": "[200] GET Brew By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/brews/1"
+          }
+        },
+        {
+          "name": "[404] GET Brew Not Found",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/brews/9999"
+          }
+        },
+        {
+          "name": "[201] POST Create Brew (Valid)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaBiji\": \"Solok Radjo Washed\",\n  \"asal\": \"Sumatera Mandailing\",\n  \"methodId\": 1,\n  \"barista\": \"Qilla\",\n  \"tanggal\": \"2026-12-16\",\n  \"dosis\": 15,\n  \"air\": 240,\n  \"suhu\": 92,\n  \"rating\": 5,\n  \"catatan\": \"Clean citrus dan manis gula tebu.\"\n}"
+            },
+            "url": "{{baseUrl}}/brews"
+          }
+        },
+        {
+          "name": "[400] POST Create Brew (Invalid Validation)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaBiji\": \"AB\",\n  \"asal\": \"\",\n  \"methodId\": 1,\n  \"barista\": \"\",\n  \"tanggal\": \"16-12-2026\",\n  \"dosis\": 2,\n  \"air\": 2000,\n  \"suhu\": 120,\n  \"rating\": 10\n}"
+            },
+            "url": "{{baseUrl}}/brews"
+          }
+        },
+        {
+          "name": "[404] POST Create Brew (methodId Tidak Ada)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaBiji\": \"Gayo Natural\",\n  \"asal\": \"Aceh Gayo\",\n  \"methodId\": 9999,\n  \"barista\": \"Qilla\",\n  \"tanggal\": \"2026-12-16\",\n  \"dosis\": 15,\n  \"air\": 240,\n  \"suhu\": 92,\n  \"rating\": 5\n}"
+            },
+            "url": "{{baseUrl}}/brews"
+          }
+        },
+        {
+          "name": "[200] PUT Update Brew",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"namaBiji\": \"Solok Radjo Honey\",\n  \"asal\": \"Sumatera Mandailing\",\n  \"methodId\": 1,\n  \"barista\": \"Qilla\",\n  \"tanggal\": \"2026-12-16\",\n  \"dosis\": 16,\n  \"air\": 250,\n  \"suhu\": 91,\n  \"rating\": 5,\n  \"catatan\": \"Lebih manis setelah suhu diturunkan 1 derajat.\"\n}"
+            },
+            "url": "{{baseUrl}}/brews/21"
+          }
+        },
+        {
+          "name": "[200] PATCH Update Brew Partial",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4,\n  \"catatan\": \"Update catatan rasa via PATCH.\"\n}"
+            },
+            "url": "{{baseUrl}}/brews/21"
+          }
+        },
+        {
+          "name": "[204] DELETE Brew",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/brews/21"
+          }
+        },
+        {
+          "name": "[404] DELETE Brew Not Found",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/brews/9999"
+          }
+        }
+      ]
+    }
+  ]
+}

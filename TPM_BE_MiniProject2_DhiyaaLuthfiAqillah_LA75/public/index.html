@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jurnal Seduh - catat resep dan hasil seduhan kopi kamu." />
+  <title>Jurnal Seduh ☕ | PT Kreativa Inovasi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">PT Kreativa Inovasi • Client-Server App</p>
+      <h1>Jurnal Seduh <span aria-hidden="true">☕</span></h1>
+      <p class="tagline">Catat setiap resep, temukan seduhan terbaikmu.</p>
+
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span id="stat-total">0</span><small>Total seduhan</small></div>
+        <div class="stat"><span id="stat-rating">0.0</span><small>Rata-rata rating</small></div>
+        <div class="stat"><span id="stat-metode">-</span><small>Metode favorit</small></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- ================= FORM ================= -->
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Catat Seduhan Baru</h2>
+
+      <form id="brew-form" novalidate>
+        <input type="hidden" id="editId" name="editId" />
+
+        <div class="field">
+          <label for="namaBiji">Nama Biji Kopi</label>
+          <input type="text" id="namaBiji" name="namaBiji" placeholder="mis. Gayo Wine Process" maxlength="100" />
+          <small class="error-msg" id="err-namaBiji" role="alert"></small>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="asal">Asal Kopi</label>
+            <select id="asal" name="asal">
+              <option value="">-- Pilih asal --</option>
+              <option>Aceh Gayo</option>
+              <option>Sumatera Mandailing</option>
+              <option>Jawa Barat</option>
+              <option>Jawa Timur</option>
+              <option>Bali Kintamani</option>
+              <option>Toraja</option>
+              <option>Flores Bajawa</option>
+              <option>Papua Wamena</option>
+              <option>Luar Negeri</option>
+            </select>
+            <small class="error-msg" id="err-asal" role="alert"></small>
+          </div>
+
+          <div class="field">
+            <label for="methodId">Metode Seduh</label>
+            <select id="methodId" name="methodId">
+              <option value="">-- Memuat metode... --</option>
+            </select>
+            <small class="error-msg" id="err-methodId" role="alert"></small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="dosis">Dosis Kopi (gram)</label>
+            <input type="number" id="dosis" name="dosis" min="5" max="100" step="0.5" placeholder="15" />
+            <small class="error-msg" id="err-dosis" role="alert"></small>
+          </div>
+          <div class="field">
+            <label for="air">Volume Air (ml)</label>
+            <input type="number" id="air" name="air" min="50" max="1500" step="10" placeholder="240" />
+            <small class="error-msg" id="err-air" role="alert"></small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="suhu">Suhu Air (°C)</label>
+            <input type="number" id="suhu" name="suhu" min="60" max="100" placeholder="92" />
+            <small class="error-msg" id="err-suhu" role="alert"></small>
+          </div>
+          <div class="field">
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating">
+              <option value="5">5 - Luar biasa</option>
+              <option value="4" selected>4 - Enak</option>
+              <option value="3">3 - Lumayan</option>
+              <option value="2">2 - Kurang</option>
+              <option value="1">1 - Gagal</option>
+            </select>
+            <small class="error-msg" id="err-rating" role="alert"></small>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="barista">Nama Barista</label>
+            <input type="text" id="barista" name="barista" placeholder="mis. Raka" maxlength="50" />
+            <small class="error-msg" id="err-barista" role="alert"></small>
+          </div>
+          <div class="field">
+            <label for="tanggal">Tanggal Seduh</label>
+            <input type="date" id="tanggal" name="tanggal" />
+            <small class="error-msg" id="err-tanggal" role="alert"></small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="catatan">Catatan Rasa <span class="optional">(opsional)</span></label>
+          <textarea id="catatan" name="catatan" rows="3" maxlength="200" placeholder="Aroma, acidity, body, after taste..."></textarea>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="force-error" />
+          Simulasikan error server (demo try...catch)
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btn-submit">Simpan Seduhan</button>
+          <button type="button" class="btn btn-ghost" id="btn-cancel" hidden>Batal</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ================= DAFTAR ================= -->
+    <section class="panel" aria-labelledby="list-title">
+      <div class="list-head">
+        <h2 id="list-title">Koleksi Seduhan</h2>
+        <div class="tools">
+          <input type="search" id="search" placeholder="Cari biji / asal / metode..." aria-label="Cari seduhan" />
+          <select id="sort" aria-label="Urutkan">
+            <option value="terbaru">Terbaru</option>
+            <option value="rating">Rating tertinggi</option>
+            <option value="nama">Nama A-Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="loading" class="loading" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="loading-text">Memuat...</span>
+      </div>
+
+      <div id="brew-list" class="brew-list"></div>
+
+      <div id="empty-state" class="empty" hidden>
+        <p>🫘 Belum ada seduhan yang cocok.</p>
+        <small>Catat seduhan pertamamu lewat form di samping.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Jurnal Seduh • Mini Project 2 Back End • Express.js + Prisma ORM + MySQL</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

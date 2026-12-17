@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Method {
+  id              Int      @id @default(autoincrement())
+  name            String   @unique @db.VarChar(50)
+  description     String?  @db.VarChar(255)
+  recommendedTemp Int      @default(92)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  brews           Brew[]
+
+  @@map("methods")
+}
+
+model Brew {
+  id        Int      @id @default(autoincrement())
+  namaBiji  String   @db.VarChar(100)
+  asal      String   @db.VarChar(100)
+  barista   String   @db.VarChar(50)
+  tanggal   String   @db.VarChar(20)
+  dosis     Float
+  air       Float
+  suhu      Int
+  rating    Int
+  catatan   String?  @db.Text
+  methodId  Int
+  method    Method   @relation(fields: [methodId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("brews")
+}

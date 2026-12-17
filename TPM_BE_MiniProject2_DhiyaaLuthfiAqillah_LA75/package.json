@@ -1,0 +1,36 @@
+{
+  "name": "tpm-be-miniproject2-jurnal-seduh",
+  "version": "1.0.0",
+  "description": "Jurnal Seduh - REST API Server dengan Express.js, MySQL, dan Prisma ORM serta integrasi Frontend Week 1",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "prisma:generate": "npx prisma generate",
+    "prisma:migrate": "npx prisma migrate dev --name init",
+    "prisma:seed": "npx prisma db seed"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "keywords": [
+    "express",
+    "prisma",
+    "mysql",
+    "rest-api",
+    "crud",
+    "jurnal-seduh"
+  ],
+  "author": "Dhiyaa Luthfi Aqillah",
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "prisma": "^5.22.0"
+  }
+}
